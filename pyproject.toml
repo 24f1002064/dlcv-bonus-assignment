@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "layered-representation"
+version = "0.1.0"
+description = "Create semantic, depth-ordered RGBA layers from one RGB image."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "accelerate>=1.0",
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "safetensors>=0.4",
+  "scipy>=1.11",
+  "torch==2.14.1",
+  "transformers>=4.48,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ipykernel>=6.29",
+  "matplotlib>=3.8",
+  "pytest>=8.0",
+]
+
+[project.scripts]
+layer-image = "layered_representation.cli:main"
+layer-evaluate = "layered_representation.evaluation:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]

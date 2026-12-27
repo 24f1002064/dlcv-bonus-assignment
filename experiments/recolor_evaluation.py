@@ -103,9 +103,7 @@ def summarize(records):
 def run(data, photos, models, output):
     records = []
     examples = []
-    for name, scene, rgb, albedo, shading, reference, valid in mit_samples(data, photos):
-        if scene != "photo background":
-            continue
+    for name, rgb, albedo, shading, reference, valid in mit_samples(data, photos):
         source = linear_to_srgb(rgb)
         target = recolor(source, reference, shading, COLOR)
         image = Image.fromarray(np.rint(source * 255).astype(np.uint8))

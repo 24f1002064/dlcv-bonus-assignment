@@ -1,4 +1,4 @@
-"""End-to-end basic layered representation pipeline."""
+"""Convert one image to a depth-ordered layer stack."""
 
 from __future__ import annotations
 
@@ -48,8 +48,6 @@ class LayeredRepresentationPipeline:
         )
 
     def run(self, image_path: Path | str, output_dir: Path | str) -> PipelineResult:
-        """Run the pipeline for one image."""
-
         image_path = Path(image_path)
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)

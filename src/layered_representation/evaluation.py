@@ -161,7 +161,7 @@ class BatchEvaluator:
             result = self.pipeline.run(image_path, item_dir)
             runtime = time.perf_counter() - started
             return _success_record(index, image_path, result, width, height, runtime)
-        except Exception as error:  # The batch must record one failure and continue.
+        except Exception as error:
             runtime = time.perf_counter() - started
             return EvaluationRecord(
                 index=index,
@@ -276,6 +276,7 @@ def _write_html(path: Path, input_dir: Path, records: list[EvaluationRecord]) ->
     <div class="metric"><strong>{success_count}</strong><br>successful</div>
     <div class="metric"><strong>{len(records) - success_count}</strong><br>failed</div>
   </div>
+  <p>Use <a href="summary.csv">summary.csv</a> to score segmentation, layer order, and editability from 1 to 5.</p>
   {cards}
 </body>
 </html>
@@ -309,13 +310,10 @@ def _record_card(report_path: Path, record: EvaluationRecord) -> str:
     <tr><th>Size</th><th>Layers</th><th>Runtime</th><th>Exact reconstruction</th></tr>
     <tr><td>{record.width} × {record.height}</td><td>{record.layer_count}</td><td>{record.runtime_seconds:.2f} s</td><td>{record.exact_reconstruction}</td></tr>
   </table>
-  <p>Manual review: segmentation ___ / 5 · order ___ / 5 · editability ___ / 5</p>
 </section>"""
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Create the command-line parser."""
-
     parser = argparse.ArgumentParser(
         description="Evaluate the layered representation pipeline on an image folder."
     )
@@ -353,8 +351,6 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
-    """Run the batch evaluation command."""
-
     args = build_parser().parse_args()
     pipeline = LayeredRepresentationPipeline(
         segmentation_model=args.segmentation_model,
